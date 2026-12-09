@@ -203,6 +203,38 @@
   .deadline-note{ margin-top:.75rem; }
   .deadline-graphic{ display:block; width:100%; max-width:34rem; height:auto; margin-top:1rem; border:1px solid var(--wtm-hairline); border-radius:10px; }
 
+  /* ===== first contribution examples ===== */
+  .first-contributions{ margin-top:2.5rem; }
+  .example-grid{ display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.25rem; align-items:start; }
+  @media (min-width:640px){ .example-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:960px){ .example-grid{ grid-template-columns:repeat(3,1fr); } }
+  .example-card{
+    border:1px solid var(--wtm-hairline);
+    border-radius:var(--radius);
+    padding:1rem 1.15rem;
+    background:#fff;
+    min-width:0;
+  }
+  .example-card h4{ font-size:1.02rem; line-height:1.25; margin:0 0 .6em; }
+  .example-label{
+    margin:0 0 .15em; font-size:.75rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--wtm-navy);
+  }
+  .example-card .resource-desc{ margin-bottom:.8rem; }
+  .example-card .faq-item{ margin-top:.25rem; }
+  .advocu-entry{ margin:0; padding-left:1.1rem; font-size:.92rem; overflow-wrap:anywhere; }
+  .advocu-entry li{ margin:.3em 0; }
+  .resource-note.tips-note{
+    background:#fff; border:1px solid var(--wtm-hairline);
+    border-left:4px solid var(--wtm-lime); border-radius:var(--radius);
+    padding:1rem 1.15rem; margin-top:1.25rem;
+  }
+  .tips-note h4{ font-size:1.02rem; margin:0 0 .4em; }
+  .tips-note ul{ margin:0; padding-left:1.25rem; color:var(--wtm-ink-soft); font-size:.95rem; max-width:var(--measure); }
+  .tips-note li{ margin:.4em 0; }
+  .faq-item .faq-answer ol{ margin:0 0 .75em; padding-left:1.25rem; }
+  .faq-item .faq-answer li{ margin:.3em 0; }
+
   /* ===== footer ===== */
   .site-footer{ background:var(--wtm-navy); color:rgba(255,255,255,.85); }
   .site-footer .wrap{ padding-block:2rem; }
@@ -232,7 +264,7 @@
       <span class="logo-mark" role="img" aria-label="Women Techmakers logo placeholder. Final lockup to be swapped in before publishing">WTM</span>
       <div class="header-copy">
         <h1>Women Techmakers Knowledge Hub</h1>
-        <p class="tagline">Welcome! This is home base for all 511 Ambassadors in the 2026 cohort. Find your setup steps, event resources, brand assets, and reporting tools here, organized by what you're trying to do, not by which folder it lives in.</p>
+        <p class="tagline">Welcome! This is home base for WTM Ambassadors. Find your setup steps, event resources, brand assets, and reporting tools here, organized by what you're trying to do, not by which folder it lives in.</p>
       </div>
     </div>
   </header>
@@ -260,19 +292,6 @@
 
       <ul class="resource-list">
         <li class="resource">
-          <span class="resource-link">Welcome session recordings</span>
-          <p class="resource-desc">
-            Both welcome sessions covered the same material, so watch whichever you prefer:
-            <a href="https://www.youtube.com/watch?v=i-v7ri-gXpU">September 24 session</a> or
-            <a href="https://youtu.be/D1b2coV4gwI">September 29 session</a>.
-            Start here before setting anything else up.
-          </p>
-        </li>
-        <li class="resource">
-          <a class="resource-link" href="http://wtm.advocu.com">Advocu</a>
-          <p class="resource-desc">Our system of record for logging contributions. Right now you just need to confirm you can sign in. Nothing to log yet.</p>
-        </li>
-        <li class="resource">
           <p class="resource-link">New Ambassador Welcome Guide</p>
           <p class="resource-desc">Start with the Welcome Guide for an overview of your Ambassador role, the first 90 days, peer mentoring, community platforms, activity reporting, and where to get help. Then use the checklist to track your next steps.</p>
           <a class="resource-action" href="https://docs.google.com/document/d/1BGk5kFPmczFpdCqU2iScEsii7HALLXRGE9blDB7R044/copy">Make a copy of the Welcome Guide</a>
@@ -286,6 +305,16 @@
           <p>Keep your personal checklist up to date, and return to the Knowledge Hub for current resources and announcements. Personal copies do not automatically receive later updates to the originals.</p>
         </li>
         <li class="resource">
+          <a class="resource-link" href="http://wtm.advocu.com">Advocu</a>
+          <p class="resource-desc">Our system of record for logging contributions. Right now you just need to confirm you can sign in. Nothing to log yet.</p>
+        </li>
+        <!-- AMBASSADOR MAP URL: this is the only place the map link appears. If the map moves to the WTM page on technovation.org, change the href below. -->
+        <li class="resource">
+          <a class="resource-link" href="https://wtm-pulse-web-j1d3.onrender.com">Ambassador Map</a>
+          <p class="resource-desc">See where WTM Ambassadors are around the world on the Ambassador Map. The map shows only Ambassadors who choose to join. To add yourself, fill out the opt-in form. The map updates once a day. Thank you to Ambassador Vasiliki Dalakiari, who built it.</p>
+          <a class="resource-action" href="https://forms.gle/3i2JLPunAnJyvLhW8">Fill out the Ambassador Map opt-in form</a>
+        </li>
+        <li class="resource">
           <a class="resource-link" href="https://docs.google.com/presentation/d/19sykSBs8fUkKkihwagJ-YySYKYLTqACXr2Jyvfc0rhU/edit?usp=sharing">WTM Ambassador Introductions Deck</a>
           <p class="resource-desc">Duplicate a format slide and introduce yourself: what you build, what you want to organize in your region this year, and what you want help with.</p>
         </li>
@@ -293,9 +322,19 @@
           <a class="resource-link" href="https://docs.google.com/document/d/13uWosto28k-puo_G_1lNKiIF70NzyyQBJ-W_V6wO22k/copy">WTM Ambassador Impact Portfolio template</a>
           <p class="resource-desc">Make your own copy in weeks 2–4 to keep a running, personal record of your activities and evidence alongside Advocu.</p>
         </li>
+        <li class="resource">
+          <span class="resource-link">2026 welcome session recordings</span>
+          <p class="resource-desc">
+            Both welcome sessions covered the same material, so watch whichever you prefer:
+            <a href="https://www.youtube.com/watch?v=i-v7ri-gXpU">September 24 session</a> or
+            <a href="https://youtu.be/D1b2coV4gwI">September 29 session</a>.
+          </p>
+        </li>
       </ul>
 
-      <p class="lede" style="margin-top:1.25rem;">Have a question that's not covered above? Check the <a href="#new-ambassador-faq">New Ambassador FAQ</a>.</p>
+      <p class="lede" style="margin-top:1.25rem;">Not sure what to do first? See <a href="#first-contributions">five example first contributions</a>.</p>
+
+      <p class="lede" style="margin-top:0;">Have a question that's not covered above? Check the <a href="#new-ambassador-faq">New Ambassador FAQ</a>.</p>
     </section>
 
     <!-- 2. LEADERSHIP AND FACILITATION PATHWAYS -->
@@ -315,14 +354,9 @@
           <a class="resource-action" href="https://www.technovation.org/ai-economy-oxford" aria-label="Learn more and apply to An AI Economy executive program">Learn more and apply</a>
         </li>
         <li class="resource">
-          <span class="resource-link">Women Developer Academy (WDA)</span><span class="resource-meta">Coming soon</span>
-          <p class="resource-desc">Applications open November. Our public speaking and facilitation academy, for organizers moving toward global speaking roles.</p>
-        </li>
-        <li class="resource">
           <span class="resource-link">Technovation Accelerator</span>
-          <p class="resource-desc">A Technovation program for people building AI ventures, whether you are starting with an idea or already up and running. Join the waitlist to hear when it opens. Joining the accelerator also makes you eligible for the Oxford executive program.</p>
-          <p class="resource-timing">The sign-up form is titled "AI Ventures Accelerator Waitlist."</p>
-          <a class="resource-action" href="https://form.jotform.com/261955240582056" aria-label="Join the waitlist for the Technovation Accelerator">Join the waitlist</a>
+          <p class="resource-desc">Building a venture with AI? This free, 12-week online accelerator is for women-led ventures anywhere in the world. Founders must be 19 or older, and you do not need a Technovation background. Registration for the 2027 cohort closes February 26, 2027. Info sessions run from December to February.</p>
+          <a class="resource-action" href="https://www.technovation.org/accelerator" aria-label="Learn more and register for the Technovation Accelerator">Learn more and register</a>
         </li>
       </ul>
     </section>
@@ -419,6 +453,134 @@
           <p class="resource-timing">Our 30-day ambassador check-in opens on November 2. Please return between November 2 and November 13 to share how your first month with your match went. We look forward to hearing your thoughts then.</p>
         </li>
       </ul>
+
+      <div id="first-contributions" class="first-contributions">
+        <h3>Your first contribution: five examples</h3>
+        <p class="lede">Your first contribution does not need to be big. Each example below is based on real work by WTM Ambassadors, and each one shows how to log it in Advocu. Pick the one closest to what you already do and start there.</p>
+
+        <div class="example-grid">
+        <article class="example-card">
+          <h4>1. Give a short talk at someone else's event</h4>
+          <p class="example-label">What it looked like</p>
+          <p class="resource-desc">An Ambassador gave a 20-minute talk at a university event that another office organized. She did not plan the event. She brought one topic she cared about.</p>
+          <p class="example-label">Why it is a good first step</p>
+          <p class="resource-desc">Someone else handles the venue, the date and the audience. You only prepare your talk.</p>
+          <details class="faq-item">
+            <summary>See the sample Advocu entry.</summary>
+            <div class="faq-answer">
+              <ul class="advocu-entry">
+                <li><strong>Type:</strong> Public speaking</li>
+                <li><strong>Title:</strong> A short history of astronomy</li>
+                <li><strong>Date:</strong> the day of the talk</li>
+                <li><strong>Format:</strong> In person</li>
+                <li><strong>Attendees:</strong> 50</li>
+                <li><strong>Duration:</strong> 20 minutes</li>
+                <li><strong>Link:</strong> the event page or a post about it</li>
+                <li><strong>Description:</strong> I gave a 20-minute talk at a university event celebrating a national science milestone. I covered how early astronomers tracked the sky, key scientists from our region, and how modern data tools help us study space today. The audience was students and faculty.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <article class="example-card">
+          <h4>2. Run a 90-minute online session</h4>
+          <p class="example-label">What it looked like</p>
+          <p class="resource-desc">An Ambassador ran a 90-minute online session on interview preparation for an existing mentorship program. 26 people attended.</p>
+          <p class="example-label">Why it is a good first step</p>
+          <p class="resource-desc">You can do it from home, around work or study. Programs that already have an audience often welcome a guest speaker.</p>
+          <details class="faq-item">
+            <summary>See the sample Advocu entry.</summary>
+            <div class="faq-answer">
+              <ul class="advocu-entry">
+                <li><strong>Type:</strong> Public speaking</li>
+                <li><strong>Title:</strong> How to prepare for job interviews</li>
+                <li><strong>Date:</strong> the day of the session</li>
+                <li><strong>Format:</strong> Virtual</li>
+                <li><strong>Attendees:</strong> 26</li>
+                <li><strong>Duration:</strong> 90 minutes</li>
+                <li><strong>Link:</strong> if the link field does not fit, paste the link in the description</li>
+                <li><strong>Description:</strong> I ran a 90-minute online session for a mentorship program on how to prepare for job interviews. We covered researching the role, answering common questions with real examples, and following up afterward. Participants asked about their own interview challenges. Post about the session: [link]</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <article class="example-card">
+          <h4>3. Mentor one person</h4>
+          <p class="example-label">What it looked like</p>
+          <p class="resource-desc">An Ambassador mentored an early-career woman who wanted to move into data. They met twice in person and worked on her career story.</p>
+          <p class="example-label">Why it is a good first step</p>
+          <p class="resource-desc">Mentoring one person counts. It needs no event, no audience and no link.</p>
+          <details class="faq-item">
+            <summary>See the sample Advocu entry.</summary>
+            <div class="faq-answer">
+              <ul class="advocu-entry">
+                <li><strong>Type:</strong> Mentorship</li>
+                <li><strong>Title:</strong> Planning a career move into data</li>
+                <li><strong>Dates:</strong> each session date</li>
+                <li><strong>Duration:</strong> total time across all sessions, for example 180 minutes</li>
+                <li><strong>Link:</strong> none needed</li>
+                <li><strong>Description:</strong> I mentored an early-career woman who wanted to move from communication into data roles. Over two sessions we organized her interests and built her professional story. I suggested she interview two people in data roles, and I shared articles and podcasts for her to keep exploring.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <article class="example-card">
+          <h4>4. Write one blog post</h4>
+          <p class="example-label">What it looked like</p>
+          <p class="resource-desc">An Ambassador wrote an article on how AI-generated images are used to harm women online and shared it during the 16 Days of Activism. It had 2 views when she logged it.</p>
+          <p class="example-label">Why it is a good first step</p>
+          <p class="resource-desc">Writing has value even when few people read it at first. Log your view count as it is. A small number is fine.</p>
+          <details class="faq-item">
+            <summary>See the sample Advocu entry.</summary>
+            <div class="faq-answer">
+              <ul class="advocu-entry">
+                <li><strong>Type:</strong> Written Content</li>
+                <li><strong>Category:</strong> Blog post</li>
+                <li><strong>Title:</strong> How AI images are used to harm women online</li>
+                <li><strong>Views:</strong> the number shown when you log it</li>
+                <li><strong>Link:</strong> the published post</li>
+                <li><strong>Description:</strong> This article explains how AI-generated images are used to target women online, why the harm falls hardest on women, and where laws and platforms fall short. It includes local support resources.</li>
+                <li><strong>Also asked:</strong> Written Content also asks what you want readers to take away and how you define success. One or two sentences for each is enough.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <article class="example-card">
+          <h4>5. Run a workshop with a partner</h4>
+          <p class="example-label">What it looked like</p>
+          <p class="resource-desc">Two Ambassadors ran a half-day workshop on AI in fitness and health together. 20 women attended.</p>
+          <p class="example-label">Why it is a good first step</p>
+          <p class="resource-desc">Sharing the work halves the planning, and you both get credit.</p>
+          <details class="faq-item">
+            <summary>See the sample Advocu entry.</summary>
+            <div class="faq-answer">
+              <ul class="advocu-entry">
+                <li><strong>Type:</strong> Events</li>
+                <li><strong>Category:</strong> Workshop, Half-day event</li>
+                <li><strong>Title:</strong> AI tools for fitness and health</li>
+                <li><strong>Date:</strong> the day of the workshop</li>
+                <li><strong>Format:</strong> In person</li>
+                <li><strong>Attendees:</strong> 20</li>
+                <li><strong>Collaborator:</strong> one of you logs the event and adds the other as a collaborator. It then shows on both profiles, so you do not need to log it twice.</li>
+                <li><strong>Description:</strong> We co-led a half-day workshop on how AI supports fitness and health. We showed live demos of apps that use pose detection and activity tracking, and talked about how people can use these tools to take charge of their own health.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        </div>
+
+        <div class="resource-note tips-note">
+          <h4>Logging tips</h4>
+          <ul>
+            <li>Make the numbers match. If your description says 10 people came, the attendee field should say 10.</li>
+            <li>Describe what you did, not your social post. Leave out hashtags. Two to four plain sentences are enough: what it was, who it was for, and what happened.</li>
+            <li>Keep "Anything else you want to share?" short. Advocu adds your answer to the end of your description.</li>
+            <li>Advocu has five activity types: Events, Public speaking, Written Content, Video/Podcast and Mentorship. Content Creation is split into Written Content and Video/Podcast. There is no type for social posts, so log those under Video/Podcast.</li>
+            <li>Mentoring does not need a link. Add each session date and the total time.</li>
+            <li>Working with someone? One person logs it and adds the other as a collaborator.</li>
+            <li>Log it soon. Details are easier to remember the same week.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- 6. NEW AMBASSADOR FAQ -->
@@ -469,6 +631,20 @@
             <p>Once you have Slack access, introduce yourself and connect through the relevant community and regional channels. You can also use the shared <a href="https://docs.google.com/presentation/d/19sykSBs8fUkKkihwagJ-YySYKYLTqACXr2Jyvfc0rhU/edit?usp=sharing">Ambassador Introductions Deck</a>: duplicate a designated template slide within that deck and edit only your own slide. Do not make a separate copy of the entire deck.</p>
           </div>
         </details>
+        <details class="faq-item">
+          <summary>How do I add my city to the Ambassador Map?</summary>
+          <div class="faq-answer">
+            <p>If you are on the map, your pin uses the city on your Advocu profile. Adding a city is optional.</p>
+            <ol>
+              <li>Sign in at <a href="https://app.advocu.com">app.advocu.com</a>.</li>
+              <li>Click <strong>My profile</strong> in the left menu.</li>
+              <li>Click the three dots next to your name, then <strong>Edit profile</strong>.</li>
+              <li>Find <strong>City of Residence</strong>. Start typing and choose your city from the list. It shows your state or region too.</li>
+              <li>Click <strong>Save changes</strong> at the top right. The button turns on after you make a change.</li>
+            </ol>
+            <p>Your pin moves within one day. To be removed from the map, email <a href="mailto:wtm@technovation.org">wtm@technovation.org</a>.</p>
+          </div>
+        </details>
       </div>
 
       <div class="faq-category">
@@ -506,7 +682,7 @@
         <details class="faq-item">
           <summary>What activities count toward active Ambassador status?</summary>
           <div class="faq-answer">
-            <p>The four activity categories are Events, Public Speaking, Content Creation, and Mentorship. Complete and log at least one qualifying activity per quarter, and aim to contribute through at least two different activity types each year. The <a href="https://docs.google.com/document/d/1BGk5kFPmczFpdCqU2iScEsii7HALLXRGE9blDB7R044/copy">Welcome Guide</a> explains the requirements and evidence to record for each category.</p>
+            <p>The four activity categories are Events, Public Speaking, Content Creation, and Mentorship. In Advocu, Content Creation is split into two types: Written Content and Video/Podcast. Complete and log at least one qualifying activity per quarter, and aim to contribute through at least two different activity types each year. The <a href="https://docs.google.com/document/d/1BGk5kFPmczFpdCqU2iScEsii7HALLXRGE9blDB7R044/copy">Welcome Guide</a> explains the requirements and evidence to record for each category.</p>
           </div>
         </details>
         <details class="faq-item">
