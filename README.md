@@ -31,7 +31,6 @@ These resources are still marked "Coming soon" on the page, because the
 program or asset isn't finalized yet. Replace each badge with a link when it
 becomes available.
 
-- Women Developer Academy (WDA)
 - Event run-of-show template
 - Caregiver-friendly event guide
 - Speaker briefing guide
