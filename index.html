@@ -235,6 +235,28 @@
   .faq-item .faq-answer ol{ margin:0 0 .75em; padding-left:1.25rem; }
   .faq-item .faq-answer li{ margin:.3em 0; }
 
+  /* ===== new resources notice and labels ===== */
+  [data-new-until][hidden]{ display:none !important; }
+  .new-notice{ margin:1.5rem 0 0; }
+  .new-notice-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .75rem; margin-bottom:.4rem; }
+  .new-notice h2{ font-size:1.15rem; margin:0; }
+  .new-notice .new-notice-date{ margin:0; font-size:.85rem; color:var(--wtm-ink-soft); }
+  .new-notice a{ font-weight:600; }
+  .nowrap{ white-space:nowrap; }
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0;
+    overflow:hidden; white-space:nowrap; clip-path:inset(50%);
+  }
+  .new-pill{
+    display:inline-block; vertical-align:middle; white-space:nowrap;
+    margin-left:.4em; padding:.25em .65em;
+    font-size:.72rem; font-weight:700; line-height:1.1; letter-spacing:.03em;
+    color:var(--wtm-navy); background:var(--wtm-lime);
+    border:1px solid var(--wtm-navy); border-radius:999px;
+  }
+  #ambassador-map, #technovation-accelerator, #first-contributions, #add-city-faq{ scroll-margin-top:4rem; }
+  [tabindex="-1"]:focus-visible{ outline:3px solid var(--wtm-blue); outline-offset:2px; }
+
   /* ===== footer ===== */
   .site-footer{ background:var(--wtm-navy); color:rgba(255,255,255,.85); }
   .site-footer .wrap{ padding-block:2rem; }
@@ -284,6 +306,30 @@
 
   <main id="main" class="wrap">
 
+    <!--
+      NEW RESOURCES NOTICE: how to add a future item
+      1. Add one line to the list below: <li><a href="#target-id">Short plain-language description</a></li>
+      2. Next to the item's title or heading, add a pill:
+         <span class="new-pill" data-new-until="YYYY-MM-DD">New<span class="visually-hidden">, added MONTH D, YYYY</span></span>
+         Give the item (the card, block or FAQ entry) an id and tabindex="-1" so the link can jump to it and move focus there.
+      3. Change the "Updated" date in the notice heading.
+      4. Set data-new-until to about 30 days after the new date, on the notice and on every pill.
+      After the data-new-until date passes, the small script at the bottom of the page hides the notice or pill by itself.
+      Remove old list lines and old pills by hand when you add new ones, so the notice stays short.
+    -->
+    <aside class="resource-note tips-note new-notice" aria-labelledby="new-notice-h" data-new-until="2027-01-09">
+      <div class="new-notice-head">
+        <h2 id="new-notice-h">New resources</h2>
+        <p class="new-notice-date"><time datetime="2026-12-09">Updated December 9, 2026</time></p>
+      </div>
+      <ul>
+        <li><a href="#ambassador-map">Ambassador Map: see where Ambassadors are and add yourself</a></li>
+        <li><a href="#first-contributions">Your first contribution: five examples with sample Advocu entries</a></li>
+        <li><a href="#add-city-faq">FAQ: How do I add my city to the Ambassador Map?</a></li>
+        <li><a href="#technovation-accelerator">Technovation Accelerator: 2027 registration is open until February 26, 2027</a></li>
+      </ul>
+    </aside>
+
     <!-- 1. GETTING STARTED -->
     <section id="getting-started" aria-labelledby="getting-started-h">
       <p class="eyebrow">01 · Your first weeks</p>
@@ -309,8 +355,8 @@
           <p class="resource-desc">Our system of record for logging contributions. Right now you just need to confirm you can sign in. Nothing to log yet.</p>
         </li>
         <!-- AMBASSADOR MAP URL: this is the only place the map link appears. If the map moves to the WTM page on technovation.org, change the href below. -->
-        <li class="resource">
-          <a class="resource-link" href="https://wtm-pulse-web-j1d3.onrender.com">Ambassador Map</a>
+        <li class="resource" id="ambassador-map" tabindex="-1">
+          <a class="resource-link" href="https://wtm-pulse-web-j1d3.onrender.com">Ambassador Map</a><span class="new-pill" data-new-until="2027-01-09">New<span class="visually-hidden">, added December 9, 2026</span></span>
           <p class="resource-desc">See where WTM Ambassadors are around the world on the Ambassador Map. The map shows only Ambassadors who choose to join. To add yourself, fill out the opt-in form. The map updates once a day. Thank you to Ambassador Vasiliki Dalakiari, who built it.</p>
           <a class="resource-action" href="https://forms.gle/3i2JLPunAnJyvLhW8">Fill out the Ambassador Map opt-in form</a>
         </li>
@@ -353,8 +399,8 @@
           <p class="resource-desc">A self-paced, online executive program from Technovation and Saïd Business School, University of Oxford. Open to women who are Women Techmakers Members or Ambassadors, current or past Technovation mentors or judges, or Technovation alumnae. Applications are rolling.</p>
           <a class="resource-action" href="https://www.technovation.org/ai-economy-oxford" aria-label="Learn more and apply to An AI Economy executive program">Learn more and apply</a>
         </li>
-        <li class="resource">
-          <span class="resource-link">Technovation Accelerator</span>
+        <li class="resource" id="technovation-accelerator" tabindex="-1">
+          <span class="resource-link">Technovation Accelerator</span><span class="new-pill" data-new-until="2027-01-09">New<span class="visually-hidden">, added December 9, 2026</span></span>
           <p class="resource-desc">Building a venture with AI? This free, 12-week online accelerator is for women-led ventures anywhere in the world. Founders must be 19 or older, and you do not need a Technovation background. Registration for the 2027 cohort closes February 26, 2027. Info sessions run from December to February.</p>
           <a class="resource-action" href="https://www.technovation.org/accelerator" aria-label="Learn more and register for the Technovation Accelerator">Learn more and register</a>
         </li>
@@ -454,8 +500,8 @@
         </li>
       </ul>
 
-      <div id="first-contributions" class="first-contributions">
-        <h3>Your first contribution: five examples</h3>
+      <div id="first-contributions" class="first-contributions" tabindex="-1">
+        <h3>Your first contribution: five <span class="nowrap">examples <span class="new-pill" data-new-until="2027-01-09">New<span class="visually-hidden">, added December 9, 2026</span></span></span></h3>
         <p class="lede">Your first contribution does not need to be big. Each example below is based on real work by WTM Ambassadors, and each one shows how to log it in Advocu. Pick the one closest to what you already do and start there.</p>
 
         <div class="example-grid">
@@ -631,8 +677,8 @@
             <p>Once you have Slack access, introduce yourself and connect through the relevant community and regional channels. You can also use the shared <a href="https://docs.google.com/presentation/d/19sykSBs8fUkKkihwagJ-YySYKYLTqACXr2Jyvfc0rhU/edit?usp=sharing">Ambassador Introductions Deck</a>: duplicate a designated template slide within that deck and edit only your own slide. Do not make a separate copy of the entire deck.</p>
           </div>
         </details>
-        <details class="faq-item">
-          <summary>How do I add my city to the Ambassador Map?</summary>
+        <details class="faq-item" id="add-city-faq" tabindex="-1">
+          <summary><span>How do I add my city to the Ambassador Map? <span class="new-pill" data-new-until="2027-01-09">New<span class="visually-hidden">, added December 9, 2026</span></span></span></summary>
           <div class="faq-answer">
             <p>If you are on the map, your pin uses the city on your Advocu profile. Adding a city is optional.</p>
             <ol>
@@ -719,5 +765,28 @@
       <p>Feedback route: <a href="mailto:wtm@technovation.org" style="color:var(--wtm-lime);">wtm@technovation.org</a></p>
     </div>
   </footer>
+
+<script>
+/* Hides "New" notices and pills after their data-new-until date. If this script fails, everything stays visible. */
+(function(){
+  try {
+    var d = new Date();
+    var today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-new-until]'), function(el){
+      if (today > el.getAttribute('data-new-until')) { el.hidden = true; }
+    });
+  } catch (e) {}
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('.new-notice a[href^="#"]'), function(a){
+      a.addEventListener('click', function(){
+        var t = document.getElementById(a.getAttribute('href').slice(1));
+        if (!t) { return; }
+        if (t.tagName === 'DETAILS') { t.open = true; }
+        setTimeout(function(){ t.focus({ preventScroll: true }); }, 0);
+      });
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
